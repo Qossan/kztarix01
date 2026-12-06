@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="kk" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Қазақстан тарихы — Емтихан режимі</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS (.xlsx экспорты үшін) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <!-- Mammoth.js (.docx импорты үшін) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <!-- Inter шрифті -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Негізгі типографика және түстер (Қараңғы режим) */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .option-btn {
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(.selected) {
+      background: rgba(30, 41, 59, 0.92);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .option-btn.selected {
+      background: rgba(14, 165, 233, 0.2);
+      border-color: #38bdf8;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+
+    /* ==========================================
+       ЖАРЫҚ РЕЖИМ (LIGHT THEME) СТИЛЬДЕРІ
+       ========================================== */
+    html.light body {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    html.light .glass-card {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border-color: rgba(14, 165, 233, 0.28) !important;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+    html.light .text-white {
+      color: #0f172a !important;
+    }
+    html.light .text-slate-100,
+    html.light .text-slate-200 {
+      color: #1e293b !important;
+    }
+    html.light .text-slate-300 {
+      color: #334155 !important;
+    }
+    html.light .text-slate-400 {
+      color: #475569 !important;
+    }
+    html.light .text-slate-500 {
+      color: #64748b !important;
+    }
+    html.light .bg-slate-950,
+    html.light .bg-slate-950\/90,
+    html.light .bg-slate-950\/85,
+    html.light .bg-slate-950\/80,
+    html.light .bg-slate-950\/70 {
+      background-color: #f8fafc !important;
+    }
+    html.light #passcodeModal,
+    html.light #adminModal,
+    html.light #wordImportModal,
+    html.light #formModal,
+    html.light #msgModal,
+    html.light #imageZoomModal {
+      background-color: rgba(15, 23, 42, 0.5) !important;
+    }
+    html.light .bg-slate-900,
+    html.light .bg-slate-900\/90,
+    html.light .bg-slate-900\/80,
+    html.light .bg-slate-900\/75,
+    html.light .bg-slate-900\/70,
+    html.light .bg-slate-900\/60,
+    html.light .bg-slate-900\/50,
+    html.light .bg-slate-900\/40 {
+      background-color: #f1f5f9 !important;
+    }
+    html.light .bg-slate-800,
+    html.light .bg-slate-800\/90 {
+      background-color: #e2e8f0 !important;
+    }
+    html.light .hover\:bg-slate-800:hover,
+    html.light .hover\:bg-slate-700:hover {
+      background-color: #cbd5e1 !important;
+    }
+    html.light .border-slate-800,
+    html.light .border-slate-800\/80,
+    html.light .border-slate-700,
+    html.light .border-slate-700\/80 {
+      border-color: #cbd5e1 !important;
+    }
+    html.light .option-btn:hover:not(.selected) {
+      background: #e2e8f0 !important;
+      border-color: #0284c7 !important;
+    }
+    html.light .option-btn.selected {
+      background: rgba(14, 165, 233, 0.16) !important;
+      border-color: #0284c7 !important;
+    }
+    html.light .text-sky-400 {
+      color: #0284c7 !important;
+    }
+    html.light .text-amber-400,
+    html.light .text-amber-300 {
+      color: #b45309 !important;
+    }
+    html.light .text-emerald-400,
+    html.light .text-emerald-300 {
+      color: #047857 !important;
+    }
+    html.light .bg-sky-600,
+    html.light .bg-emerald-600,
+    html.light .bg-indigo-600 {
+      color: #ffffff !important;
+    }
+    html.light .bg-sky-600 span,
+    html.light .bg-emerald-600 span,
+    html.light .bg-indigo-600 span {
+      color: #ffffff !important;
+    }
+    html.light ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    html.light ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="h-screen overflow-hidden flex flex-col justify-between bg-slate-950 text-slate-100 select-none">
+
+  <!-- TOP ACTIVE EXAM BAR (ЕМТИХАН БАРЫСЫНДА ҒАНА КӨРІНЕДІ) -->
+  <header id="activeStudentHeader" class="hidden w-full px-3 sm:px-6 py-1.5 items-center justify-between border-b border-slate-800/80 bg-slate-900/50 shrink-0 gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-lg text-xs sm:text-sm shrink-0">
+        <span class="text-sky-400">👤</span>
+        <span id="headerStudentName" class="font-semibold text-slate-200 max-w-[140px] sm:max-w-[240px] truncate">Оқушы</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end">
+      <button type="button" id="calcToggleBtn" onclick="toggleCalculator()" title="Инженерлік калькуляторды ашу / жабу"
+        class="flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-sky-400 transition">
+        <span>🧮</span>
+        <span class="hidden md:inline">Калькулятор</span>
+      </button>
+
+      <div class="flex items-center bg-slate-900/90 border border-slate-700 rounded-lg p-0.5 gap-0.5" title="Жарық / Қараңғы режим">
+        <button id="headerLightBtn" type="button" onclick="setTheme('light')"
+          class="px-2 py-1 rounded-md text-slate-400 hover:text-slate-200 text-xs font-medium transition flex items-center gap-1">
+          <span>☀️</span>
+        </button>
+        <button id="headerDarkBtn" type="button" onclick="setTheme('dark')"
+          class="px-2 py-1 rounded-md bg-sky-500/20 text-sky-400 text-xs font-semibold transition flex items-center gap-1">
+          <span>🌙</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-bold text-amber-400">
+        <span>⏱️</span>
+        <span id="timerDisplay">15:00</span>
+      </div>
+
+      <button type="button" id="headerFinishBtn" onclick="confirmFinishExam()"
+        class="px-3 sm:px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-bold text-white transition shadow-md flex items-center gap-1">
+        <span>Емтиханды аяқтау</span>
+        <span>✓</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- НЕГІЗГІ КОНТЕНТ АЙМАҒЫ -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-4 py-1.5 flex flex-col justify-center overflow-hidden">
+
+    <!-- 1. БАСТАУ ЭКРАНЫ (START SCREEN) -->
+    <section id="startScreen" class="max-w-md w-full mx-auto glass-card rounded-2xl p-6 sm:p-7 shadow-2xl border border-sky-500/20 overflow-y-auto max-h-full">
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-3">
+          <span>🔒</span> Емтихан режимі
+        </div>
+        <h1 class="text-2xl font-bold text-white tracking-tight">Қазақстан тарихы</h1>
+        <p id="startSubtitle" class="text-slate-400 text-sm mt-1">10 сұрақ • Уақыт шектеуі: 15 минут</p>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label for="studentNameInput" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1.5">Оқушының аты-жөні</label>
+          <input type="text" id="studentNameInput" placeholder="Мысалы: Асқаров Әлихан" autocomplete="off"
+            class="w-full bg-slate-900/90 border border-slate-700 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 rounded-xl px-4 py-3 text-white placeholder-slate-500 outline-none transition">
+        </div>
+
+        <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3 flex items-center justify-between text-xs text-slate-400">
+          <span>Базадағы жалпы сұрақтар саны:</span>
+          <span id="dbCountBadge" class="font-bold text-sky-400 text-sm bg-sky-500/10 px-2.5 py-0.5 rounded-md border border-sky-500/20">20 сұрақ</span>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <button type="button" id="startExamBtn" onclick="startExam()" disabled 
+            class="w-full py-3.5 rounded-xl font-bold text-sm tracking-wide transition shadow-lg bg-slate-800 text-slate-500 cursor-not-allowed">
+            Тестті бастау
+          </button>
+
+          <button type="button" onclick="openPasscodeModal()" 
+            class="w-full py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-sm font-medium transition flex items-center justify-center gap-2">
+            <span>⚙️</span>
+            <span>Базаны басқару</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="darkModeBtn" type="button" onclick="setTheme('dark')" 
+              class="w-full py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/50 text-sky-400 text-sm font-medium transition flex items-center justify-center gap-2">
+              <span>🌙</span>
+              <span>Қараңғы режим</span>
+            </button>
+
+            <button id="lightModeBtn" type="button" onclick="setTheme('light')" 
+              class="w-full py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-sm font-medium transition flex items-center justify-center gap-2">
+              <span>☀️</span>
+              <span>Жарық режим</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ЕМТИХАН ЭКРАНЫ (EXAM SCREEN) -->
+    <section id="examScreen" class="hidden h-full min-h-0 flex-col justify-between gap-2 py-0.5">
+      <div class="glass-card rounded-xl p-1.5 shrink-0">
+        <div id="questionPalette" class="grid grid-cols-5 sm:grid-cols-10 gap-1"></div>
+      </div>
+
+      <div id="questionContainer" class="flex-1 min-h-0 glass-card rounded-2xl p-3 sm:p-5 flex flex-col justify-start overflow-y-auto">
+        <!-- Динамикалық сұрақ мазмұны осында салынады -->
+      </div>
+
+      <div class="flex items-center justify-between glass-card rounded-xl px-3 sm:px-4 py-1.5 shrink-0 gap-2">
+        <button type="button" id="prevBtn" onclick="prevQuestion()" class="px-3 sm:px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-medium text-slate-200 transition">
+          ← Алдыңғы сұрақ
+        </button>
+
+        <div class="text-xs sm:text-sm text-slate-400 font-medium text-center">
+          Белгіленді: <span id="answeredCount" class="text-sky-400 font-bold">0</span> / <span id="totalExamCountText">10</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="nextBtn" onclick="nextQuestion()" class="px-4 sm:px-5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs sm:text-sm font-semibold text-white transition shadow-md">
+            Келесі сұрақ →
+          </button>
+          <button type="button" id="bottomFinishBtn" onclick="confirmFinishExam()" class="hidden px-4 sm:px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-semibold text-white transition shadow-md">
+            Емтиханды аяқтау ✓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НӘТИЖЕ ЭКРАНЫ (RESULT SCREEN) -->
+    <section id="resultScreen" class="hidden max-w-2xl w-full mx-auto glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-sky-500/20 text-center overflow-y-auto max-h-full">
+      <div class="w-16 h-16 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-3xl mx-auto mb-4">
+        📊
+      </div>
+      <h2 class="text-2xl font-bold text-white">Емтихан аяқталды!</h2>
+      <p id="resultStudentTitle" class="text-sky-400 font-medium text-sm mt-1">Оқушы: —</p>
+
+      <div class="grid grid-cols-3 gap-3 my-6">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+          <div class="text-xs text-slate-400">Жинаған ұпай</div>
+          <div id="scoreText" class="text-2xl font-extrabold text-emerald-400 mt-1">0 / 10</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+          <div class="text-xs text-slate-400">Нәтиже пайызы</div>
+          <div id="percentText" class="text-2xl font-extrabold text-sky-400 mt-1">0%</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+          <div class="text-xs text-slate-400">Жұмсалған уақыт</div>
+          <div id="timeSpentText" class="text-2xl font-extrabold text-amber-400 mt-1">00:00</div>
+        </div>
+      </div>
+
+      <div class="bg-amber-500/10 border border-amber-500/25 rounded-xl p-3 text-xs text-amber-300 mb-6">
+        ⚠️ Тестті қайта бастау үшін алдымен нәтижені <b>Excel (.xlsx)</b> форматында жүктеп алу міндетті.
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button type="button" onclick="downloadExcelReport()" class="w-full sm:w-auto flex-1 py-3 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-lg flex items-center justify-center gap-2">
+          <span>📥</span> Excel нәтижені жүктеу (.xlsx)
+        </button>
+
+        <button type="button" id="restartBtn" onclick="restartExam()" disabled 
+          class="w-full sm:w-auto flex-1 py-3 px-6 rounded-xl bg-slate-800 text-slate-500 font-bold text-sm cursor-not-allowed transition flex items-center justify-center gap-2">
+          <span>🔒</span> Тестті қайта бастау
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PASSCODE MODAL -->
+  <div id="passcodeModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card max-w-sm w-full rounded-2xl p-6 border border-slate-700 shadow-2xl">
+      <h3 class="text-lg font-bold text-white mb-1">Құпия кодты енгізіңіз</h3>
+      <p class="text-xs text-slate-400 mb-4">Сұрақтар базасын басқару үшін әкімші кодын теріңіз.</p>
+      <input type="password" id="passcodeInput" placeholder="••••••••••" 
+        class="w-full bg-slate-900 border border-slate-700 focus:border-sky-500 rounded-xl px-4 py-2.5 text-white text-center tracking-widest font-mono outline-none mb-2">
+      <p id="passcodeError" class="hidden text-xs text-rose-400 text-center mb-3">Құпия код қате!</p>
+      <div class="flex gap-2 mt-4">
+        <button type="button" onclick="closePasscodeModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-slate-300 font-medium">Бас тарту</button>
+        <button type="button" onclick="verifyPasscode()" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-sm text-white font-semibold">Кіру</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DATABASE MANAGEMENT MODAL -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card max-w-6xl w-full h-[85vh] rounded-2xl border border-slate-700 flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2 bg-slate-900/70 overflow-x-auto">
+        <div class="shrink-0">
+          <h3 class="text-base sm:text-lg font-bold text-white whitespace-nowrap">Сұрақтар базасын басқару</h3>
+          <p class="text-[11px] sm:text-xs text-slate-400 whitespace-nowrap">
+            Жалпы сұрақтар: <span id="adminTotalCount" class="text-sky-400 font-bold">20</span> (Базада кемінде <span id="adminMinReqText">10</span> сұрақ болуы шарт)
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 bg-slate-950/90 border border-slate-700/80 px-2.5 py-1.5 rounded-xl whitespace-nowrap" title="Оқушыға берілетін сұрақтар саны">
+            <label for="settingQuestionCount" class="text-[11px] text-slate-400">📝 Сұрақ саны:</label>
+            <input type="number" id="settingQuestionCount" min="1" max="200" onchange="updateExamSettings()"
+              class="w-12 bg-slate-900 border border-slate-700 focus:border-sky-500 rounded-lg px-1 py-0.5 text-xs font-bold text-sky-400 text-center outline-none">
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-slate-950/90 border border-slate-700/80 px-2.5 py-1.5 rounded-xl whitespace-nowrap" title="Оқушыға берілетін уақыт мөлшері (минут)">
+            <label for="settingTimeMinutes" class="text-[11px] text-slate-400">⏱️ Уақыт (мин):</label>
+            <input type="number" id="settingTimeMinutes" min="1" max="300" onchange="updateExamSettings()"
+              class="w-12 bg-slate-900 border border-slate-700 focus:border-sky-500 rounded-lg px-1 py-0.5 text-xs font-bold text-amber-400 text-center outline-none">
+          </div>
+
+          <button type="button" onclick="openQuestionForm()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white transition whitespace-nowrap">
+            + Жаңа сұрақ қосу
+          </button>
+
+          <input type="file" id="wordFileInput" accept=".docx" class="hidden" onchange="handleWordUpload(event)">
+          <button type="button" onclick="document.getElementById('wordFileInput').click()" title="Word (.docx) файлынан сұрақтарды автоматты жүктеу"
+            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition whitespace-nowrap flex items-center gap-1.5">
+            <span>📄</span> Word жүктеу (.docx)
+          </button>
+
+          <button type="button" onclick="closeAdminModal()" title="Жабу" class="w-8 h-8 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 transition shrink-0">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="px-6 py-3 bg-slate-900/40 border-b border-slate-800">
+        <input type="text" id="adminSearchInput" oninput="renderAdminList()" placeholder="Сұрақ мәтіні бойынша іздеу..." 
+          class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-4 py-2 text-sm text-white outline-none">
+      </div>
+
+      <div id="adminQuestionList" class="flex-1 overflow-y-auto p-6 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- WORD IMPORT PREVIEW / CONFIRM MODAL -->
+  <div id="wordImportModal" class="hidden fixed inset-0 z-[65] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card max-w-2xl w-full rounded-2xl p-6 border border-slate-700 shadow-2xl flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-lg font-bold text-white">Word құжатынан табылған сұрақтар</h3>
+          <p id="wordImportSubtitle" class="text-xs text-sky-400 mt-0.5">Табылды: 0 сұрақ</p>
+        </div>
+        <button type="button" onclick="closeWordImportModal()" class="w-8 h-8 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 transition">✕</button>
+      </div>
+
+      <div id="wordPreviewList" class="flex-1 overflow-y-auto bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2.5 text-xs mb-4"></div>
+
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-300 mb-4">
+        💡 <b>Қалай енгізу керек?</b> «Базаға қосу» батырмасы бұрынғы сұрақтардың үстіне қосады, ал «Базаны толық алмастыру» бұрынғы сұрақтарды өшіріп, тек осы Word файлындағы сұрақтарды қалдырады.
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button type="button" onclick="closeWordImportModal()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300">Бас тарту</button>
+        <button type="button" onclick="applyWordImport('append')" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white transition">➕ Базаға қосу</button>
+        <button type="button" onclick="applyWordImport('replace')" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">🔄 Базаны толық алмастыру</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT QUESTION FORM MODAL -->
+  <div id="formModal" class="hidden fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card max-w-xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-6 border border-slate-700 shadow-2xl">
+      <h3 id="formModalTitle" class="text-lg font-bold text-white mb-4">Жаңа сұрақ қосу</h3>
+      <input type="hidden" id="editQuestionId">
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Сұрақ түрі</label>
+          <select id="qTypeSelect" onchange="toggleFormQuestionType()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sky-400 font-semibold outline-none">
+            <option value="single">Бір дұрыс жауапты (A, B, C, D — 1 балл)</option>
+            <option value="matching">Сәйкестендіру тапсырмасы (2 жұп — 2 балл)</option>
+            <option value="multiple">Бір немесе бірнеше дұрыс жауапты (A–F — 2 балл)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Фотосурет (міндетті емес)</label>
+          <input type="file" id="qImageInput" accept="image/*" class="hidden" onchange="handleQuestionImageUpload(event)">
+          
+          <div id="qImageDropZone" onclick="document.getElementById('qImageInput').click()"
+            class="w-full bg-slate-900 border border-dashed border-slate-700 hover:border-sky-500 rounded-xl px-3 py-2.5 text-center cursor-pointer transition flex items-center justify-center gap-2 text-xs text-slate-300">
+            <span>🖼️</span>
+            <span id="qImageUploadLabel">Фото жүктеу үшін басыңыз (JPG, PNG, WEBP)</span>
+          </div>
+
+          <div id="qImagePreviewBox" class="hidden mt-2 relative bg-slate-950/80 border border-slate-800 rounded-xl p-2 flex items-center justify-center">
+            <img id="qImagePreview" src="" alt="Алдын ала қарау" class="max-h-48 rounded-lg object-contain">
+            <button type="button" onclick="removeQuestionImage()" title="Фотоны өшіру"
+              class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white text-[11px] font-semibold shadow transition">
+              ✕ Өшіру
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Мәнмәтін / Қосымша мәтін (міндетті емес)</label>
+          <textarea id="qContextText" rows="2" placeholder="Егер сұрақ мәтін бойынша болса, осында жазыңыз..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none text-xs"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Сұрақ мәтіні</label>
+          <textarea id="qText" rows="3" placeholder="Сұрақты жазыңыз..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none"></textarea>
+        </div>
+
+        <div id="singleFormFields" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">A нұсқасы</label>
+              <input type="text" id="optA" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">B нұсқасы</label>
+              <input type="text" id="optB" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">C нұсқасы</label>
+              <input type="text" id="optC" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">D нұсқасы</label>
+              <input type="text" id="optD" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Дұрыс жауап</label>
+            <select id="qCorrectIdx" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-emerald-400 font-semibold outline-none">
+              <option value="0">A нұсқасы</option>
+              <option value="1">B нұсқасы</option>
+              <option value="2">C нұсқасы</option>
+              <option value="3">D нұсқасы</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="matchingFormFields" class="hidden space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Сол жақ A тармағы</label>
+              <input type="text" id="matchLeft0" placeholder="Мысалы: A) 1465 ж." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Сол жақ B тармағы</label>
+              <input type="text" id="matchLeft1" placeholder="Мысалы: B) 1723 ж." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Оң жақ 1-мән</label>
+              <input type="text" id="matchRight0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Оң жақ 2-мән</label>
+              <input type="text" id="matchRight1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Оң жақ 3-мән</label>
+              <input type="text" id="matchRight2" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Оң жақ 4-мән</label>
+              <input type="text" id="matchRight3" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">A тармағының дұрыс жауабы</label>
+              <select id="matchCorrect0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-emerald-400 font-semibold outline-none">
+                <option value="0">1-мән</option>
+                <option value="1">2-мән</option>
+                <option value="2">3-мән</option>
+                <option value="3">4-мән</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">B тармағының дұрыс жауабы</label>
+              <select id="matchCorrect1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-emerald-400 font-semibold outline-none">
+                <option value="0">1-мән</option>
+                <option value="1">2-мән</option>
+                <option value="2">3-мән</option>
+                <option value="3">4-мән</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="multipleFormFields" class="hidden space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">A нұсқасы</label>
+              <input type="text" id="mOpt0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">B нұсқасы</label>
+              <input type="text" id="mOpt1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">C нұсқасы</label>
+              <input type="text" id="mOpt2" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">D нұсқасы</label>
+              <input type="text" id="mOpt3" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">E нұсқасы</label>
+              <input type="text" id="mOpt4" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">F нұсқасы</label>
+              <input type="text" id="mOpt5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Дұрыс жауаптарды белгілеңіз:</label>
+            <div class="flex flex-wrap gap-3 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-emerald-400">
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="mChk0" value="0"> A</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="mChk1" value="1"> B</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="mChk2" value="2"> C</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="mChk3" value="3"> D</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="mChk4" value="4"> E</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="mChk5" value="5"> F</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2 mt-5">
+        <button type="button" onclick="closeQuestionForm()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-slate-300">Болдырмау</button>
+        <button type="button" onclick="saveQuestion()" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-sm text-white font-semibold">Сақтау</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE ZOOM MODAL -->
+  <div id="imageZoomModal" onclick="closeImageZoom()" class="hidden fixed inset-0 z-[95] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 cursor-zoom-out">
+    <div onclick="event.stopPropagation()" class="relative max-w-5xl max-h-[92vh] bg-slate-900 border border-slate-700 rounded-2xl p-3 shadow-2xl">
+      <button type="button" onclick="closeImageZoom()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg flex items-center justify-center">✕</button>
+      <img id="zoomedImgEl" src="" alt="Үлкейтілген сурет" class="max-h-[85vh] max-w-full rounded-xl object-contain bg-white p-1">
+    </div>
+  </div>
+
+  <!-- CUSTOM MESSAGE & CONFIRM MODAL -->
+  <div id="msgModal" class="hidden fixed inset-0 z-[90] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card max-w-md w-full rounded-2xl p-6 border border-slate-700 shadow-2xl text-center">
+      <div id="msgModalIcon" class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-2xl mx-auto mb-3">ℹ️</div>
+      <h4 id="msgModalTitle" class="text-base font-bold text-white mb-1.5 hidden"></h4>
+      <div id="msgModalText" class="text-sm text-slate-200 leading-relaxed mb-5 whitespace-pre-line"></div>
+      <div id="msgModalActions" class="flex gap-2">
+        <button type="button" onclick="closeMsgModal()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-sm text-white font-semibold transition">Түсінікті</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING SCIENTIFIC CALCULATOR POPUP -->
+  <div id="calculatorWidget" class="hidden fixed top-12 right-4 z-40 w-[340px] sm:w-[370px] glass-card rounded-2xl p-3 border border-sky-500/30 shadow-2xl">
+    <div id="calcHeader" class="flex items-center justify-between pb-1.5 mb-2 border-b border-slate-800">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-sky-400 flex items-center gap-1">🧮 Инженерлік калькулятор</span>
+        <button type="button" id="calcAngleModeBtn" onclick="toggleCalcAngleMode()" title="Бұрыш өлшем бірлігі (Градус / Радиан)"
+          class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[10px] font-mono font-bold transition">
+          DEG
+        </button>
+      </div>
+      <button type="button" onclick="toggleCalculator(false)" title="Жабу"
+        class="w-6 h-6 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 text-xs transition">
+        ✕
+      </button>
+    </div>
+
+    <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-1.5 mb-2 text-right">
+      <div id="calcHistory" class="text-[11px] text-slate-400 font-mono h-4 truncate"></div>
+      <input type="text" id="calcDisplay" value="0" readonly
+        class="w-full bg-transparent text-right text-lg font-mono font-bold text-white outline-none">
+    </div>
+
+    <div class="grid grid-cols-5 gap-1 text-[11px] font-bold">
+      <button type="button" onclick="calcFunc('sin')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition">sin</button>
+      <button type="button" onclick="calcFunc('cos')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition">cos</button>
+      <button type="button" onclick="calcFunc('tan')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition">tan</button>
+      <button type="button" onclick="calcFunc('ln')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition">ln</button>
+      <button type="button" onclick="calcFunc('log')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition">log</button>
+
+      <button type="button" onclick="calcFunc('asin')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 transition">sin⁻¹</button>
+      <button type="button" onclick="calcFunc('acos')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 transition">cos⁻¹</button>
+      <button type="button" onclick="calcFunc('atan')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 transition">tan⁻¹</button>
+      <button type="button" onclick="calcFunc('exp')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 transition">eˣ</button>
+      <button type="button" onclick="calcFunc('pow10')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 transition">10ˣ</button>
+
+      <button type="button" onclick="calcFunc('sq')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition">x²</button>
+      <button type="button" onclick="calcFunc('cube')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition">x³</button>
+      <button type="button" onclick="calcAppend('^')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition">xʸ</button>
+      <button type="button" onclick="calcFunc('sqrt')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition">√x</button>
+      <button type="button" onclick="calcFunc('cbrt')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition">∛x</button>
+
+      <button type="button" onclick="calcFunc('inv')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 transition">1/x</button>
+      <button type="button" onclick="calcFunc('fact')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 transition">n!</button>
+      <button type="button" onclick="calcFunc('abs')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 transition">|x|</button>
+      <button type="button" onclick="calcClear()" class="py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 transition">C</button>
+      <button type="button" onclick="calcBackspace()" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">⌫</button>
+
+      <button type="button" onclick="calcAppend('(')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">(</button>
+      <button type="button" onclick="calcAppend(')')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">)</button>
+      <button type="button" onclick="calcConst('π')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 transition">π</button>
+      <button type="button" onclick="calcConst('e')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 transition">e</button>
+      <button type="button" onclick="calcAppend('/')" class="py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 transition">÷</button>
+
+      <button type="button" onclick="calcAppend('7')" class="py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-white transition">7</button>
+      <button type="button" onclick="calcAppend('8')" class="py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-white transition">8</button>
+      <button type="button" onclick="calcAppend('9')" class="py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-white transition">9</button>
+      <button type="button" onclick="calcFunc('percent')" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition">%</button>
+      <button type="button" onclick="calcAppend('*')" class="py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 transition">×</button>
+
+      <button type="button" onclick="calcAppend('4')" class="py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-white transition">4</button>
+      <button type="button" onclick="calcAppend('5')" class="py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-white transition">5</button>
+      <button type="button" onclick="calcAppend('6')" class="py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-white transition">6</button>
+      <button type="button" onclick="calcUseAns()" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-400 transition">Ans</button>
+      <button type="button" onclick="calcAppend('-')" class="py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 transition">−</button>
+
+      <button type="button" onclick="calcAppend('1')" class="py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-white transition">1</button>
+      <button type="button" onclick="calcAppend('2')" class="py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-white transition">2</button>
+      <button type="button" onclick="calcAppend('3')" class="py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-white transition">3</button>
+      <button type="button" onclick="calcFunc('neg')" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">±</button>
+      <button type="button" onclick="calcAppend('+')" class="py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 transition">+</button>
+
+      <button type="button" onclick="calcAppend('0')" class="col-span-2 py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-white transition">0</button>
+      <button type="button" onclick="calcAppend('.')" class="py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-white transition">.</button>
+      <button type="button" onclick="calcEquals()" class="col-span-2 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition shadow">=</button>
+    </div>
+  </div>
+
+  <script>
+    function showMsg(text, options = {}) {
+      const iconEl = document.getElementById("msgModalIcon");
+      const titleEl = document.getElementById("msgModalTitle");
+      const textEl = document.getElementById("msgModalText");
+      const actionsEl = document.getElementById("msgModalActions");
+
+      iconEl.textContent = options.icon || "ℹ️";
+      if (options.title) {
+        titleEl.textContent = options.title;
+        titleEl.classList.remove("hidden");
+      } else {
+        titleEl.classList.add("hidden");
+      }
+      textEl.textContent = text;
+
+      if (typeof options.jumpIdx === "number") {
+        const targetIdx = options.jumpIdx;
+        actionsEl.innerHTML = `
+          <button type="button" onclick="closeMsgModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm text-slate-300 font-medium transition">Жабу</button>
+          <button type="button" onclick="closeMsgModal(); jumpToQuestion(${targetIdx});" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs sm:text-sm text-white font-semibold transition">Алғашқы белгіленбеген сұраққа өту →</button>
+        `;
+      } else {
+        actionsEl.innerHTML = `
+          <button type="button" onclick="closeMsgModal()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-sm text-white font-semibold transition">Түсінікті</button>
+        `;
+      }
+
+      document.getElementById("msgModal").classList.remove("hidden");
+    }
+    window.showMsg = showMsg;
+
+    function closeMsgModal() {
+      document.getElementById("msgModal").classList.add("hidden");
+    }
+    window.closeMsgModal = closeMsgModal;
+
+    function askConfirm(text) {
+      return new Promise(resolve => {
+        const iconEl = document.getElementById("msgModalIcon");
+        const titleEl = document.getElementById("msgModalTitle");
+        const textEl = document.getElementById("msgModalText");
+        const actionsEl = document.getElementById("msgModalActions");
+
+        iconEl.textContent = "⚠️";
+        titleEl.textContent = "Растау";
+        titleEl.classList.remove("hidden");
+        textEl.textContent = text;
+
+        actionsEl.innerHTML = `
+          <button type="button" id="confirmNoBtn" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-slate-300 font-medium transition">Жоқ</button>
+          <button type="button" id="confirmYesBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm text-white font-semibold transition">Иә</button>
+        `;
+
+        document.getElementById("msgModal").classList.remove("hidden");
+        document.getElementById("confirmNoBtn").onclick = () => {
+          closeMsgModal();
+          resolve(false);
+        };
+        document.getElementById("confirmYesBtn").onclick = () => {
+          closeMsgModal();
+          resolve(true);
+        };
+      });
+    }
+
+    function openImageZoom(src) {
+      if (!src) return;
+      document.getElementById("zoomedImgEl").src = src;
+      document.getElementById("imageZoomModal").classList.remove("hidden");
+    }
+    window.openImageZoom = openImageZoom;
+
+    function closeImageZoom() {
+      document.getElementById("imageZoomModal").classList.add("hidden");
+      document.getElementById("zoomedImgEl").src = "";
+    }
+    window.closeImageZoom = closeImageZoom;
+
+    const THEME_KEY = "kz_history_exam_theme_v1";
+
+    function setTheme(theme) {
+      const htmlEl = document.documentElement;
+      const darkBtn = document.getElementById("darkModeBtn");
+      const lightBtn = document.getElementById("lightModeBtn");
+      const hDarkBtn = document.getElementById("headerDarkBtn");
+      const hLightBtn = document.getElementById("headerLightBtn");
+
+      if (theme === "light") {
+        htmlEl.classList.remove("dark");
+        htmlEl.classList.add("light");
+        if (lightBtn) lightBtn.className = "w-full py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/50 text-sky-400 text-sm font-semibold transition flex items-center justify-center gap-2";
+        if (darkBtn) darkBtn.className = "w-full py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-sm font-medium transition flex items-center justify-center gap-2";
+        if (hLightBtn) hLightBtn.className = "px-2 py-1 rounded-md bg-sky-500/20 text-sky-400 text-xs font-semibold transition flex items-center gap-1";
+        if (hDarkBtn) hDarkBtn.className = "px-2 py-1 rounded-md text-slate-400 hover:text-slate-200 text-xs font-medium transition flex items-center gap-1";
+      } else {
+        htmlEl.classList.remove("light");
+        htmlEl.classList.add("dark");
+        if (darkBtn) darkBtn.className = "w-full py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/50 text-sky-400 text-sm font-semibold transition flex items-center justify-center gap-2";
+        if (lightBtn) lightBtn.className = "w-full py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-sm font-medium transition flex items-center justify-center gap-2";
+        if (hDarkBtn) hDarkBtn.className = "px-2 py-1 rounded-md bg-sky-500/20 text-sky-400 text-xs font-semibold transition flex items-center gap-1";
+        if (hLightBtn) hLightBtn.className = "px-2 py-1 rounded-md text-slate-400 hover:text-slate-200 text-xs font-medium transition flex items-center gap-1";
+      }
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    }
+    window.setTheme = setTheme;
+
+    function loadTheme() {
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        setTheme(savedTheme === "light" ? "light" : "dark");
+      } catch (e) {
+        setTheme("dark");
+      }
+    }
+
+    let calcExpr = "";
+    let calcLastAns = 0;
+    let calcAngleMode = "DEG";
+
+    function toggleCalculator(forceState) {
+      const widget = document.getElementById("calculatorWidget");
+      if (!widget) return;
+      const show = typeof forceState === "boolean" ? forceState : widget.classList.contains("hidden");
+      widget.classList.toggle("hidden", !show);
+    }
+    window.toggleCalculator = toggleCalculator;
+
+    function toggleCalcAngleMode() {
+      calcAngleMode = calcAngleMode === "DEG" ? "RAD" : "DEG";
+      const btn = document.getElementById("calcAngleModeBtn");
+      if (btn) btn.textContent = calcAngleMode;
+    }
+    window.toggleCalcAngleMode = toggleCalcAngleMode;
+
+    function updateCalcDisplay(val) {
+      const disp = document.getElementById("calcDisplay");
+      if (disp) disp.value = val || "0";
+    }
+
+    function calcClear() {
+      calcExpr = "";
+      document.getElementById("calcHistory").textContent = "";
+      updateCalcDisplay("0");
+    }
+    window.calcClear = calcClear;
+
+    function calcBackspace() {
+      if (calcExpr === "Қате") { calcClear(); return; }
+      calcExpr = calcExpr.slice(0, -1);
+      updateCalcDisplay(calcExpr || "0");
+    }
+    window.calcBackspace = calcBackspace;
+
+    function calcAppend(ch) {
+      if (calcExpr === "Қате") calcExpr = "";
+      const ops = ["+", "-", "*", "/", "^"];
+      if (ops.includes(ch) && calcExpr === "" && ch !== "-") return;
+      if (ops.includes(ch) && ops.includes(calcExpr.slice(-1))) {
+        calcExpr = calcExpr.slice(0, -1) + ch;
+      } else {
+        calcExpr += ch;
+      }
+      updateCalcDisplay(calcExpr);
+    }
+    window.calcAppend = calcAppend;
+
+    function calcConst(symbol) {
+      if (calcExpr === "Қате") calcExpr = "";
+      const last = calcExpr.slice(-1);
+      calcExpr += (last && /[0-9)πe]/.test(last)) ? "*" + symbol : symbol;
+      updateCalcDisplay(calcExpr);
+    }
+    window.calcConst = calcConst;
+
+    function calcUseAns() {
+      if (calcExpr === "Қате") calcExpr = "";
+      const ansStr = String(calcLastAns);
+      const last = calcExpr.slice(-1);
+      calcExpr += (last && /[0-9)πe]/.test(last)) ? "*" + ansStr : ansStr;
+      updateCalcDisplay(calcExpr);
+    }
+    window.calcUseAns = calcUseAns;
+
+    function evaluateCalcString(raw) {
+      if (!raw || !raw.trim()) return 0;
+      let expr = raw.replace(/π/g, `(${Math.PI})`).replace(/\be\b/g, `(${Math.E})`).replace(/\^/g, "**");
+      const openCount = (expr.match(/\(/g) || []).length;
+      const closeCount = (expr.match(/\)/g) || []).length;
+      if (openCount > closeCount) expr += ")".repeat(openCount - closeCount);
+      if (!/^[0-9+\-*/.() E]+$/.test(expr)) throw new Error("Invalid characters");
+      const res = Function('"use strict"; return (' + expr + ')')();
+      if (typeof res !== "number" || !isFinite(res)) throw new Error("Math error");
+      return res;
+    }
+
+    function formatCalcNumber(num) {
+      if (Math.abs(num) < 1e-12) return 0;
+      return Math.round(num * 1e10) / 1e10;
+    }
+
+    function calcEquals() {
+      if (!calcExpr || calcExpr === "Қате") return;
+      try {
+        const res = formatCalcNumber(evaluateCalcString(calcExpr));
+        document.getElementById("calcHistory").textContent = calcExpr + " =";
+        calcLastAns = res;
+        calcExpr = String(res);
+        updateCalcDisplay(calcExpr);
+      } catch (e) {
+        calcExpr = "Қате";
+        updateCalcDisplay("Қате");
+      }
+    }
+    window.calcEquals = calcEquals;
+
+    function calcFactorial(n) {
+      if (n < 0 || !Number.isInteger(n) || n > 170) throw new Error("Factorial error");
+      let f = 1;
+      for (let i = 2; i <= n; i++) f *= i;
+      return f;
+    }
+
+    function calcFunc(fn) {
+      try {
+        const val = evaluateCalcString(calcExpr);
+        const toRad = x => (calcAngleMode === "DEG" ? (x * Math.PI) / 180 : x);
+        const fromRad = r => (calcAngleMode === "DEG" ? (r * 180) / Math.PI : r);
+        let res = 0, label = "";
+
+        switch (fn) {
+          case "sin": res = Math.sin(toRad(val)); label = `sin(${val}${calcAngleMode === "DEG" ? "°" : ""})`; break;
+          case "cos": res = Math.cos(toRad(val)); label = `cos(${val}${calcAngleMode === "DEG" ? "°" : ""})`; break;
+          case "tan":
+            if (calcAngleMode === "DEG" && Math.abs(val % 180) === 90) throw new Error("Undefined");
+            res = Math.tan(toRad(val)); label = `tan(${val}${calcAngleMode === "DEG" ? "°" : ""})`; break;
+          case "asin":
+            if (val < -1 || val > 1) throw new Error("Domain");
+            res = fromRad(Math.asin(val)); label = `sin⁻¹(${val})`; break;
+          case "acos":
+            if (val < -1 || val > 1) throw new Error("Domain");
+            res = fromRad(Math.acos(val)); label = `cos⁻¹(${val})`; break;
+          case "atan": res = fromRad(Math.atan(val)); label = `tan⁻¹(${val})`; break;
+          case "ln":
+            if (val <= 0) throw new Error("Domain");
+            res = Math.log(val); label = `ln(${val})`; break;
+          case "log":
+            if (val <= 0) throw new Error("Domain");
+            res = Math.log10(val); label = `log(${val})`; break;
+          case "exp": res = Math.exp(val); label = `e^(${val})`; break;
+          case "pow10": res = Math.pow(10, val); label = `10^(${val})`; break;
+          case "sq": res = val * val; label = `(${val})²`; break;
+          case "cube": res = val * val * val; label = `(${val})³`; break;
+          case "sqrt":
+            if (val < 0) throw new Error("Domain");
+            res = Math.sqrt(val); label = `√(${val})`; break;
+          case "cbrt": res = Math.cbrt(val); label = `∛(${val})`; break;
+          case "inv":
+            if (val === 0) throw new Error("Zero div");
+            res = 1 / val; label = `1/(${val})`; break;
+          case "fact": res = calcFactorial(val); label = `${val}!`; break;
+          case "abs": res = Math.abs(val); label = `|${val}|`; break;
+          case "percent": res = val / 100; label = `${val}%`; break;
+          case "neg": res = -val; label = `−(${val})`; break;
+        }
+
+        if (!isFinite(res)) throw new Error("Overflow");
+        const clean = formatCalcNumber(res);
+        document.getElementById("calcHistory").textContent = `${label} =`;
+        calcLastAns = clean;
+        calcExpr = String(clean);
+        updateCalcDisplay(calcExpr);
+      } catch (e) {
+        calcExpr = "Қате";
+        updateCalcDisplay("Қате");
+      }
+    }
+    window.calcFunc = calcFunc;
+
+    const STORAGE_KEY = "kz_history_exam_bank_v1";
+    const SETTINGS_KEY = "kz_history_exam_settings_v1";
+    const ADMIN_PASSCODE = "3447051385";
+
+    let examQuestionCount = 10;
+    let examTimeMinutes = 15;
+    let pendingImportedQuestions = [];
+    let currentFormImageData = "";
+
+    const DEFAULT_QUESTIONS = [
+      { id: 1, contextType: "none", question: "Еуразия даласында көшпелі мал шаруашылығына көшудің басты себебі", options: ["құрғақшылықтың етек алуы", "жаз мезгілінің ұзақ болуы", "жауын-шашынның көп болуы", "қыс мезгілінің қатты болуы"], correctIndex: 0 },
+      { id: 2, contextType: "none", question: "Қарахан мемлекетінде билік жүргізген ақсүйектер шыққан тайпа", options: ["бұлақ, ташлық", "дулу, нушуби", "жігіл, яғма", "ашина, ашидзе"], correctIndex: 2 },
+      { id: 3, contextType: "none", question: "ХХ ғ. 50-жылдарының екінші жартысындағы өнеркәсіптегі реформаларының кемшіліктерінің бірі", options: ["Жекелеген салаларды техникалық жағынан қайта жабдықтау ісіне нұқсан келтірілді", "Экономиканың жекелеген салаларына тұтастай басшылық жасауға мүмкік берілді", "Өндіруші мен тұтынушы арасында бұрыннан орын алған қатынастар ары қарай өрбіді", "Кәсіпорындарды министрліктер қадағалап, экономикалық тетіктер дұрыс жұмыс істей бастады"], correctIndex: 0 },
+      { id: 4, contextType: "none", question: "ХІ ғасырда түркі тілінде жазылған алғашқы туынды", options: ["«Кодекс Куманикус»", "«Құтты білік»", "«Даналық кітабы»", "«Түркі шежіресі»"], correctIndex: 1 },
+      { id: 5, contextType: "none", question: "ХІХ ғасырдың ортасындағы ірі жәрмеңкелер мен олардың орналасқан жерлерін сәйкестендіріңіз: I. Қоянды-Ботов; II. Ойыл; III. Қарқара; IV. Шар. | A. Семей; B. Қарқаралы; C. Орал; D. Верный.", options: ["I-A; II-B; III-D; IV-C", "I-C; II-A; III-B; IV-D", "I-B; II-C; III-D; IV-A", "I-D; II-C; III-B; IV-A"], correctIndex: 2 },
+      { id: 6, contextType: "none", question: "1932–1933 жылдары Т. Рысқұлов пен О. Исаевтың И.В. Сталинге жазған хаттарындағы қарастырылған мәселе", options: ["Күштеп ұжымдастырудың зардабы", "Жаңа экономикалық саясаттың зардабы", "Қазақ жеріндегі лагерлер жайлы", "Индустрияландыру саясатының қайшылығы"], correctIndex: 0 },
+      { id: 7, contextType: "none", question: "Есім ханның Қазақ хандығының саяси жүйесінде енгізген өзгерістерінің бірі", options: ["діни қызметкерлердің ықпалын арттырды", "Шыңғыс хан ұрпақтарының саяси құқықтарын күшейтті", "билердің құқықтарына шектеу қойды", "тайпалар мен ру көсемдерінің құқықтарын кеңейтті"], correctIndex: 3 },
+      { id: 8, contextType: "none", question: "Ақпан төңкерісінен кейін «Жас қазақ» қоғамдық ұйымы құрылған қала", options: ["Ақмола", "Семей", "Петропавл", "Омбы"], correctIndex: 3 },
+      { id: 9, contextType: "none", question: "1867–1868 жылдардағы реформа бойынша құрылған облыстарды уездермен сәйкестендіріңіз: I. Жетісу, Сырдария; II. Орал, Торғай; III. Ақмола, Семей. | A. Жем, Елек; B. Омбы, Қарқаралы; C. Қапал, Қазалы.", options: ["I-B; II-C; III-A", "I-C; II-B; III-A", "I-A; II-B; III-C", "I-C; II-A; III-B"], correctIndex: 3 },
+      { id: 10, contextType: "none", question: "Қарақұм құрылтайында бүкіл қазақ жасағының жетекшісі болып тағайындалған қазақ батыры", options: ["Бөгенбай", "Малайсары", "Наурызбай", "Қабанбай"], correctIndex: 0 },
+      { id: 11, contextType: "map", question: "Картаны және тарихи біліміңізді пайдаланып, Сырдарияның төменгі ағысы бойындағы қалаларды бағындыруға жіберілген Шыңғысханның ұлын анықтаңыз", options: ["Жошы", "Үгедей", "Шағатай", "Төле"], correctIndex: 0 },
+      { id: 12, contextType: "map", question: "Картаны және тарихи біліміңізді пайдаланып, моңғолдар шапқыншылығы қарсаңында «Отырар опаты» оқиғасына себеп болған жағдайды анықтаңыз", options: ["моңғолдардың сауда керуенін жою", "салықтарды шамадан тыс көбейту", "дінге қысымшылық жасау", "христиан дінін насихаттау"], correctIndex: 0 },
+      { id: 13, contextType: "map", question: "Картаны және тарихи біліміңізді пайдаланып, Қазақстан жеріндегі мұсылмандардың моңғолдар жағына шығу себебін анықтаңыз", options: ["тонаушылық пен зорлық-зомбылықтың орын алуы", "моңғолдардың сауда байланысын тоқтатуы", "моңғолдардың христиан дініне тыйым салуы", "моңғолдардың ғибадат жасауға еркіндік беруі"], correctIndex: 3 },
+      { id: 14, contextType: "map", question: "Картаны және тарихи біліміңізді пайдаланып, моңғол шапқыншылығына қатысты дұрыс дәйектерді анықтаңыз: I. Жетісуда үш моңғол ұлысының шегаралары түйісті; II. Баласағұн тұрғындары моңғолдарға қақпасын ашты; III. Сығанақ қаласының тұрғындары жауға жеті ай бойы қарсылық көрсетті; IV. Моңғолдар Ашнаc қаласына «Қайырымды қала» деген атақ берді.", options: ["I, II", "III, IV", "I, III", "IV, I"], correctIndex: 0 },
+      { id: 15, contextType: "map", question: "Картаны және тарихи біліміңізді пайдаланып, Шыңғысханның мұрагерлерін оларға берілген ұлыстардың аумағымен сәйкестендіріңіз: 1. Жошы; 2. Шағатай; 3. Үгедей. | А. Ертістен батыста Еділге дейін, Әмудария мен Сырдарияның төменгі ағыстары; Ә. Оңтүстік пен оңтүстік-шығыс Қазақстан, Орталық Азия; Б. Жетісудың солтүстік-шығыс бөлігі.", options: ["1-Б; 2-А; 3-Ә", "1-Ә; 2-А; 3-Б", "1-А; 2-Ә; 3-Б", "1-Б; 2-Ә; 3-А"], correctIndex: 2 },
+      { id: 16, contextType: "text", question: "Мәнмәтінді және тарихи біліміңізді пайдаланып, Шыңғысханның нақыл сөздері, әскери және азаматтық заңдар жинағының атауын анықтаңыз", options: ["жылнама", "тұдын", "жасақ", "құрылтай"], correctIndex: 2 },
+      { id: 17, contextType: "text", question: "Мәнмәтінді және тарихи біліміңізді пайдаланып, Ертістен батыста Еділге дейінгі, Әмудария мен Сырдарияның төменгі ағысындағы жерлерге билік еткен билеушіні анықтаңыз", options: ["Төле", "Үгедей", "Жошы", "Шағатай"], correctIndex: 2 },
+      { id: 18, contextType: "text", question: "Мәнмәтінді және тарихи біліміңізді пайдаланып, Шыңғысханның Қазақстан мен Орта Азияға жорыққа шығуына сылтау болған тарихи оқиғаны анықтаңыз", options: ["Моңғолиядағы бытыраңқылық", "Хорезм мемлекетінің әлсіреуі", "Шағатай ханның өлімі", "«Отырар опаты»"], correctIndex: 3 },
+      { id: 19, contextType: "text", question: "Мәнмәтінді және тарихи біліміңізді пайдаланып, моңғол шапқыншылығы нәтижесінде «Қайырымды қала» атанған қаланы анықтаңыз", options: ["Суяб", "Талхиз", "Сайрам", "Баласағұн"], correctIndex: 3 },
+      { id: 20, contextType: "text", question: "Мәнмәтінді және тарихи біліміңізді пайдаланып, Моңғол шапқыншылығының нәтижесінде пайда болған ұлыстарды олардың қамтыған аумақтарымен сәйкестендіріңіз: I. Жошы ұлысы; II. Шағатай ұлысы; III. Үгедей ұлысы. | A. Жетісудың солтүстік-шығыс аумағы; B. Ертістен Еділге дейін, Әмудария мен Сырдарияның төменгі ағысы; C. Оңтүстік пен Оңтүстік-шығыс Қазақстан аумағы.", options: ["I-B; II-C; III-A", "I-C; II-B; III-A", "I-B; II-A; III-C", "I-A; II-C; III-B"], correctIndex: 0 }
+    ];
+
+    const CONTEXT_HTML = {
+      map: `
+        <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-3 flex flex-col justify-between">
+          <div class="text-xs font-bold text-sky-400 mb-1.5 flex items-center gap-1.5">
+            <span>🗺️</span> Карта: Моңғол шапқыншылығы (ХІІІ ғ.)
+          </div>
+          <svg viewBox="0 0 360 175" class="w-full h-44 sm:h-48 rounded-lg bg-slate-950 border border-slate-800">
+            <path d="M10,20 L180,20 L165,95 L20,115 Z" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-dasharray="3,2"/>
+            <text x="55" y="55" fill="#7dd3fc" font-size="11" font-weight="bold">ЖОШЫ ҰЛЫСЫ</text>
+            <text x="45" y="70" fill="#94a3b8" font-size="8">(Ертістен Еділге дейін)</text>
+
+            <path d="M180,20 L345,20 L345,85 L235,85 Z" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-dasharray="3,2"/>
+            <text x="235" y="52" fill="#fcd34d" font-size="10" font-weight="bold">ҮГЕДЕЙ ҰЛЫСЫ</text>
+            <text x="230" y="66" fill="#94a3b8" font-size="8">(Солт.-шығыс Жетісу)</text>
+
+            <path d="M105,95 L345,85 L345,165 L95,165 Z" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-dasharray="3,2"/>
+            <text x="195" y="135" fill="#6ee7b7" font-size="10" font-weight="bold">ШАҒАТАЙ ҰЛЫСЫ</text>
+            <text x="175" y="149" fill="#94a3b8" font-size="8">(Оңт. Қазақстан, Орталық Азия)</text>
+
+            <circle cx="135" cy="122" r="3.5" fill="#f43f5e"/>
+            <text x="100" y="116" fill="#fda4af" font-size="9" font-weight="bold">Отырар</text>
+
+            <circle cx="115" cy="102" r="3" fill="#38bdf8"/>
+            <text x="72" y="98" fill="#bae6fd" font-size="8">Сығанақ</text>
+
+            <circle cx="245" cy="105" r="3.5" fill="#34d399"/>
+            <text x="252" y="108" fill="#a7f3d0" font-size="9" font-weight="bold">Баласағұн</text>
+          </svg>
+        </div>
+      `,
+      text: `
+        <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-3 flex flex-col justify-center">
+          <div class="text-xs font-bold text-amber-400 mb-1.5 flex items-center gap-1.5">
+            <span>📜</span> Мәнмәтін
+          </div>
+          <div class="text-xs leading-relaxed text-slate-300 space-y-2">
+            <p><b class="text-white">Марко Поло Шыңғысхан туралы:</b> «Ол қандай да бір аймақты жаулап алған кезде тұрғындарды ренжітпейді, меншікке құқығын бұзбады... Ешқандай зиян шекпейтіндігіне көзі жеткен тұрғындар оған жан-тәнімен берілді».</p>
+            <p><b class="text-white">Моңғол империясының тарихы:</b> «Шыңғысханның төрт ұлы ақылды, батыл да ержүрек болды. Олар Шыңғысхан мемлекетіне төрт діңгек ретінде қызмет етті. Әкесі олардың әрқайсысына мемлекет дайындап берді де, оларды төрт «жүйрік» деп атады...»</p>
+          </div>
+        </div>
+      `
+    };
+
+    let questionBank = [];
+    let examQuestions = [];
+    let currentIdx = 0;
+    let userAnswers = {};
+    let studentName = "";
+    let timerInterval = null;
+    let timeRemaining = 15 * 60;
+    let totalAllocatedSeconds = 15 * 60;
+    let examStartTime = null;
+    let lastTimeSpentStr = "00:00";
+    let isExcelDownloaded = false;
+
+    function getQuestionMaxPoints(q) {
+      return (q.questionType === "matching" || q.questionType === "multiple") ? 2 : 1;
+    }
+
+    function calculateQuestionPoints(q, ans) {
+      if (ans === undefined || ans === null) return 0;
+      if (q.questionType === "matching") {
+        if (!Array.isArray(ans) || ans.length !== q.matchCorrect.length) return 0;
+        let matches = 0;
+        q.matchCorrect.forEach((cIdx, i) => { if (ans[i] === cIdx) matches++; });
+        if (matches === q.matchCorrect.length) return 2;
+        if (matches >= 1) return 1;
+        return 0;
+      }
+      if (q.questionType === "multiple") {
+        if (!Array.isArray(ans) || ans.length === 0) return 0;
+        const correctSet = new Set(q.correctIndices);
+        let correctSelected = 0, wrongSelected = 0;
+        ans.forEach(idx => { if (correctSet.has(idx)) correctSelected++; else wrongSelected++; });
+        const totalErrors = wrongSelected + (q.correctIndices.length - correctSelected);
+        if (totalErrors === 0) return 2;
+        if (totalErrors === 1 && correctSelected >= 1) return 1;
+        return 0;
+      }
+      return ans === q.correctIndex ? 1 : 0;
+    }
+
+    function loadSettings() {
+      try {
+        const savedSettings = localStorage.getItem(SETTINGS_KEY);
+        if (savedSettings) {
+          const parsed = JSON.parse(savedSettings);
+          if (parsed && Number(parsed.questionCount) >= 1) examQuestionCount = Number(parsed.questionCount);
+          if (parsed && Number(parsed.timeMinutes) >= 1) examTimeMinutes = Number(parsed.timeMinutes);
+        }
+      } catch (e) {}
+      updateSettingsUI();
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify({ questionCount: examQuestionCount, timeMinutes: examTimeMinutes }));
+      } catch (e) {}
+      updateSettingsUI();
+    }
+
+    function updateSettingsUI() {
+      const subtitle = document.getElementById("startSubtitle");
+      if (subtitle) subtitle.textContent = `${examQuestionCount} сұрақ • Уақыт шектеуі: ${examTimeMinutes} минут`;
+      const adminMin = document.getElementById("adminMinReqText");
+      if (adminMin) adminMin.textContent = examQuestionCount;
+      const qCountInput = document.getElementById("settingQuestionCount");
+      if (qCountInput && document.activeElement !== qCountInput) qCountInput.value = examQuestionCount;
+      const timeInput = document.getElementById("settingTimeMinutes");
+      if (timeInput && document.activeElement !== timeInput) timeInput.value = examTimeMinutes;
+    }
+
+    function updateExamSettings() {
+      const qInput = document.getElementById("settingQuestionCount");
+      const tInput = document.getElementById("settingTimeMinutes");
+      let newQCount = parseInt(qInput.value, 10);
+      let newTimeMin = parseInt(tInput.value, 10);
+      if (isNaN(newQCount) || newQCount < 1) newQCount = 1;
+      if (newQCount > questionBank.length) {
+        showMsg(`Базада бар болғаны ${questionBank.length} сұрақ бар! Оқушыға берілетін сұрақтар саны базадағы сұрақтар санынан аспауы керек.`);
+        newQCount = questionBank.length;
+      }
+      if (isNaN(newTimeMin) || newTimeMin < 1) newTimeMin = 1;
+      examQuestionCount = newQCount;
+      examTimeMinutes = newTimeMin;
+      qInput.value = examQuestionCount;
+      tInput.value = examTimeMinutes;
+      saveSettings();
+    }
+    window.updateExamSettings = updateExamSettings;
+
+    function loadBank() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length >= 1) questionBank = parsed;
+          else { questionBank = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)); saveBank(); }
+        } else {
+          questionBank = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+          saveBank();
+        }
+      } catch (e) {
+        questionBank = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+      }
+      if (examQuestionCount > questionBank.length) {
+        examQuestionCount = questionBank.length;
+        saveSettings();
+      }
+      updateDbCountUI();
+    }
+
+    function saveBank() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(questionBank));
+        updateDbCountUI();
+      } catch (e) {
+        showMsg("Жад толып қалды! Фотосурет өлшемін кішірейтіп көріңіз немесе артық фотоларды өшіріңіз.");
+      }
+    }
+
+    function updateDbCountUI() {
+      const badge = document.getElementById("dbCountBadge");
+      const adminCount = document.getElementById("adminTotalCount");
+      if (badge) badge.textContent = `${questionBank.length} сұрақ`;
+      if (adminCount) adminCount.textContent = questionBank.length;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function syncStartButtonState() {
+      const input = document.getElementById("studentNameInput");
+      const btn = document.getElementById("startExamBtn");
+      if (!input || !btn) return;
+      const val = input.value.trim();
+      if (val.length > 0) {
+        btn.disabled = false;
+        btn.className = "w-full py-3.5 rounded-xl font-bold text-sm tracking-wide transition shadow-lg bg-sky-600 hover:bg-sky-500 text-white cursor-pointer";
+      } else {
+        btn.disabled = true;
+        btn.className = "w-full py-3.5 rounded-xl font-bold text-sm tracking-wide transition shadow-lg bg-slate-800 text-slate-500 cursor-not-allowed";
+      }
+    }
+
+    function startExam() {
+      const input = document.getElementById("studentNameInput");
+      studentName = input ? input.value.trim() : "";
+      if (!studentName) { showMsg("Алдымен оқушының аты-жөнін енгізіңіз!"); return; }
+      if (questionBank.length < examQuestionCount) { showMsg(`Тестті бастау үшін базада кемінде ${examQuestionCount} сұрақ болуы керек!`); return; }
+
+      const selectedQuestions = shuffleArray(questionBank).slice(0, examQuestionCount);
+      examQuestions = selectedQuestions.map(q => {
+        if (q.questionType === "matching") {
+          const rightShuffled = shuffleArray(q.matchRight);
+          const newMatchCorrect = q.matchCorrect.map(oldIdx => rightShuffled.indexOf(q.matchRight[oldIdx]));
+          return { ...q, matchRight: rightShuffled, matchCorrect: newMatchCorrect };
+        }
+        if (q.questionType === "multiple") {
+          const correctTexts = q.correctIndices.map(i => q.options[i]);
+          const shuffledOptions = shuffleArray(q.options);
+          const newCorrectIndices = correctTexts.map(txt => shuffledOptions.indexOf(txt)).sort((a, b) => a - b);
+          return { ...q, options: shuffledOptions, correctIndices: newCorrectIndices };
+        }
+        const correctText = q.options[q.correctIndex];
+        const shuffledOptions = shuffleArray(q.options);
+        const newCorrectIndex = shuffledOptions.indexOf(correctText);
+        return { ...q, options: shuffledOptions, correctIndex: newCorrectIndex };
+      });
+
+      currentIdx = 0;
+      userAnswers = {};
+      totalAllocatedSeconds = examTimeMinutes * 60;
+      timeRemaining = totalAllocatedSeconds;
+      examStartTime = Date.now();
+      isExcelDownloaded = false;
+
+      document.getElementById("totalExamCountText").textContent = examQuestions.length;
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+      document.getElementById("examScreen").classList.add("flex");
+
+      document.getElementById("activeStudentHeader").classList.remove("hidden");
+      document.getElementById("activeStudentHeader").classList.add("flex");
+      document.getElementById("headerStudentName").textContent = studentName;
+
+      startTimer();
+      renderPalette();
+      renderQuestion(true);
+    }
+    window.startExam = startExam;
+
+    function jumpToQuestion(targetIdx) {
+      if (targetIdx < 0 || targetIdx >= examQuestions.length) return;
+      currentIdx = targetIdx;
+      renderPalette();
+      renderQuestion(true);
+    }
+    window.jumpToQuestion = jumpToQuestion;
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimerDisplay();
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, timeRemaining) / 60);
+      const secs = Math.max(0, timeRemaining) % 60;
+      document.getElementById("timerDisplay").textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function isQuestionAnswered(idx) {
+      const q = examQuestions[idx];
+      const ans = userAnswers[idx];
+      if (ans === undefined || ans === null) return false;
+      if (q && q.questionType === "matching") {
+        return Array.isArray(ans) && ans.length === q.matchLeft.length && ans.every(v => v !== null && v !== undefined && v !== "");
+      }
+      if (q && q.questionType === "multiple") return Array.isArray(ans) && ans.length > 0;
+      return true;
+    }
+
+    function getAnsweredCount() {
+      let count = 0;
+      for (let i = 0; i < examQuestions.length; i++) if (isQuestionAnswered(i)) count++;
+      return count;
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById("questionPalette");
+      palette.innerHTML = "";
+      palette.className = examQuestions.length <= 10
+        ? "grid grid-cols-5 sm:grid-cols-10 gap-1"
+        : "grid grid-cols-10 sm:grid-cols-[repeat(20,minmax(0,1fr))] gap-1";
+
+      for (let i = 0; i < examQuestions.length; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isCurrent = i === currentIdx;
+        const isAnswered = isQuestionAnswered(i);
+        let cls = "h-7 rounded-lg text-xs font-bold transition flex items-center justify-center border ";
+        if (isCurrent) cls += "bg-sky-500 text-slate-950 border-sky-400 shadow-sm";
+        else if (isAnswered) cls += "bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
+        else cls += "bg-slate-900/90 text-slate-400 border-slate-800 hover:border-slate-600";
+        btn.className = cls;
+        btn.textContent = i + 1;
+        btn.onclick = () => { currentIdx = i; renderPalette(); renderQuestion(true); };
+        palette.appendChild(btn);
+      }
+
+      document.getElementById("answeredCount").textContent = getAnsweredCount();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuestion(resetScroll = true) {
+      const q = examQuestions[currentIdx];
+      if (!q) return;
+
+      const container = document.getElementById("questionContainer");
+      const letters = ["A", "B", "C", "D", "E", "F"];
+      const totalQ = examQuestions.length;
+      const currentAns = userAnswers[currentIdx];
+      const prevScrollTop = container.scrollTop;
+
+      const hasCustomText = q.contextType === "custom_text" && q.contextText;
+      const hasContext = q.contextType === "map" || q.contextType === "text" || hasCustomText;
+      const hasImage = Boolean(q.imageData);
+
+      const imgSizeClass = hasContext
+        ? "max-h-60 sm:max-h-72 max-w-full"
+        : "max-h-72 sm:max-h-80 max-w-full";
+
+      // 1-БӨЛІМ: СУРЕТ
+      const imageHtml = hasImage
+        ? `
+          <div class="mb-2.5 bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 flex flex-col items-center justify-center shrink-0">
+            <img src="${q.imageData}" onclick="openImageZoom(this.src)" title="Үлкейтіп көру үшін басыңыз" alt="Сұрақ фотосы" class="${imgSizeClass} rounded-lg object-contain bg-white p-1.5 cursor-zoom-in shadow">
+            <span class="text-[11px] text-slate-400 mt-1">🔍 Суретті толық әрі үлкейтіп көру үшін басыңыз</span>
+          </div>
+        `
+        : "";
+
+      // 3-БӨЛІМ: ЖАУАПТАР
+      let optionsHtml = "";
+      if (q.questionType === "matching") {
+        const currentMatch = Array.isArray(currentAns) ? currentAns : [];
+        optionsHtml = `
+          <div class="space-y-2.5">
+            <div class="text-xs text-amber-400 font-semibold">🔗 Сәйкестендіру тапсырмасы (2 балл) — әр тармаққа сәйкес мәнді таңдаңыз:</div>
+            ${q.matchLeft.map((leftItem, lIdx) => {
+              const selectedVal = currentMatch[lIdx] !== undefined && currentMatch[lIdx] !== null ? String(currentMatch[lIdx]) : "";
+              return `
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <span class="text-xs sm:text-sm font-semibold text-slate-100">${escapeHtml(leftItem)}</span>
+                  <select onchange="selectMatchOption(${lIdx}, this.value)"
+                    class="sm:w-56 bg-slate-950 border ${selectedVal !== "" ? 'border-sky-400 text-sky-400' : 'border-slate-700 text-slate-300'} rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold outline-none">
+                    <option value="">— Жауапты таңдаңыз —</option>
+                    ${q.matchRight.map((rItem, rIdx) => `
+                      <option value="${rIdx}" ${selectedVal === String(rIdx) ? 'selected' : ''}>${escapeHtml(rItem)}</option>
+                    `).join("")}
+                  </select>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.questionType === "multiple") {
+        const selectedArr = Array.isArray(currentAns) ? currentAns : [];
+        optionsHtml = `
+          <div class="text-xs text-sky-400 font-semibold mb-1">☑️ Бір немесе бірнеше дұрыс жауапты белгілеңіз (2 балл):</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.options.map((opt, idx) => {
+              const isSelected = selectedArr.includes(idx);
+              return `
+                <button type="button" onclick="toggleMultiOption(${idx})" 
+                  class="option-btn w-full text-left px-3.5 py-2.5 rounded-xl border ${isSelected ? 'selected border-sky-400' : 'border-slate-800 bg-slate-900/75'} flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${isSelected ? 'bg-sky-400 text-slate-950' : 'bg-slate-800 text-slate-300'}">
+                    ${letters[idx]}
+                  </span>
+                  <span class="text-xs sm:text-sm text-slate-100 leading-relaxed whitespace-normal break-words flex-1">${escapeHtml(opt)}</span>
+                  <span class="text-xs font-bold ${isSelected ? 'text-sky-400' : 'text-slate-600'}">${isSelected ? '☑' : '☐'}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        optionsHtml = `<div class="space-y-2">` + q.options.map((opt, idx) => {
+          const isSelected = currentAns === idx;
+          return `
+            <button type="button" onclick="selectOption(${idx})" 
+              class="option-btn w-full text-left px-3.5 py-2.5 rounded-xl border ${isSelected ? 'selected border-sky-400' : 'border-slate-800 bg-slate-900/75'} flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${isSelected ? 'bg-sky-400 text-slate-950' : 'bg-slate-800 text-slate-300'}">
+                ${letters[idx]}
+              </span>
+              <span class="text-xs sm:text-sm text-slate-100 leading-relaxed whitespace-normal break-words flex-1">${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      const badgeText = `🏛️ Қазақстан тарихы • Сұрақ ${currentIdx + 1} / ${totalQ}`;
+
+      if (hasContext) {
+        const contextBlock = hasCustomText
+          ? `
+            <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-3.5 flex flex-col justify-center">
+              <div class="text-xs font-bold text-amber-400 mb-1.5 flex items-center gap-1.5">
+                <span>📜</span> ${escapeHtml(q.contextTitle || "Мәтін")}
+              </div>
+              <div class="text-xs leading-relaxed text-slate-300 space-y-2 whitespace-pre-line break-words max-h-72 overflow-y-auto pr-1">
+                ${escapeHtml(q.contextText)}
+              </div>
+            </div>
+          `
+          : CONTEXT_HTML[q.contextType];
+
+        container.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full items-start">
+            <div class="lg:col-span-5 flex flex-col">
+              ${contextBlock}
+            </div>
+            <div class="lg:col-span-7 flex flex-col space-y-2.5 min-w-0">
+              <div>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-md border border-sky-500/20 mb-2">
+                  ${badgeText}
+                </span>
+                <!-- 1. СУРЕТ -->
+                ${imageHtml}
+                <!-- 2. МӘТІН (СҰРАҚ) -->
+                <h2 class="text-sm sm:text-base font-bold text-white leading-relaxed whitespace-pre-line break-words">${escapeHtml(q.question)}</h2>
+              </div>
+              <!-- 3. ЖАУАПТАР -->
+              <div class="space-y-2">
+                ${optionsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="max-w-4xl w-full mx-auto flex flex-col space-y-2.5">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-md border border-sky-500/20 mb-2">
+                ${badgeText}
+              </span>
+              <!-- 1. СУРЕТ -->
+              ${imageHtml}
+              <!-- 2. МӘТІН (СҰРАҚ) -->
+              <h2 class="text-base sm:text-lg font-bold text-white leading-relaxed whitespace-pre-line break-words">${escapeHtml(q.question)}</h2>
+            </div>
+            <!-- 3. ЖАУАПТАР -->
+            <div class="space-y-2">
+              ${optionsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      container.scrollTop = resetScroll ? 0 : prevScrollTop;
+
+      document.getElementById("prevBtn").disabled = currentIdx === 0;
+      if (currentIdx === totalQ - 1) {
+        document.getElementById("nextBtn").classList.add("hidden");
+        document.getElementById("bottomFinishBtn").classList.remove("hidden");
+      } else {
+        document.getElementById("nextBtn").classList.remove("hidden");
+        document.getElementById("bottomFinishBtn").classList.add("hidden");
+      }
+    }
+
+    function selectOption(optIdx) { userAnswers[currentIdx] = optIdx; renderPalette(); renderQuestion(false); }
+    window.selectOption = selectOption;
+
+    function selectMatchOption(leftIdx, rightVal) {
+      const q = examQuestions[currentIdx];
+      const arr = Array.isArray(userAnswers[currentIdx]) ? [...userAnswers[currentIdx]] : new Array(q.matchLeft.length).fill(null);
+      arr[leftIdx] = rightVal === "" ? null : parseInt(rightVal, 10);
+      userAnswers[currentIdx] = arr;
+      renderPalette();
+      renderQuestion(false);
+    }
+    window.selectMatchOption = selectMatchOption;
+
+    function toggleMultiOption(optIdx) {
+      const prev = Array.isArray(userAnswers[currentIdx]) ? [...userAnswers[currentIdx]] : [];
+      const pos = prev.indexOf(optIdx);
+      if (pos === -1) prev.push(optIdx); else prev.splice(pos, 1);
+      prev.sort((a, b) => a - b);
+      userAnswers[currentIdx] = prev;
+      renderPalette();
+      renderQuestion(false);
+    }
+    window.toggleMultiOption = toggleMultiOption;
+
+    function prevQuestion() { if (currentIdx > 0) { currentIdx--; renderPalette(); renderQuestion(true); } }
+    window.prevQuestion = prevQuestion;
+
+    function nextQuestion() { if (currentIdx < examQuestions.length - 1) { currentIdx++; renderPalette(); renderQuestion(true); } }
+    window.nextQuestion = nextQuestion;
+
+    async function confirmFinishExam() {
+      const totalQ = examQuestions.length;
+      const answered = getAnsweredCount();
+      if (answered < totalQ) {
+        let firstMissing = 0;
+        for (let i = 0; i < totalQ; i++) { if (!isQuestionAnswered(i)) { firstMissing = i; break; } }
+        showMsg(
+          `Барлық сұрақтарға жауап берілмейінше емтиханды аяқтауға болмайды!\n\nБелгіленді: ${answered} / ${totalQ} (Қалғаны: ${totalQ - answered} сұрақ)`,
+          { icon: "🚫", title: "Жауаптар толық белгіленбеген!", jumpIdx: firstMissing }
+        );
+        return;
+      }
+      const ok = await askConfirm(`Барлық ${totalQ} сұраққа жауап берілді. Емтиханды аяқтауға сенімдісіз бе?`);
+      if (!ok) return;
+      finishExam();
+    }
+    window.confirmFinishExam = confirmFinishExam;
+
+    function finishExam() {
+      clearInterval(timerInterval);
+      let totalEarned = 0, totalMax = 0;
+      examQuestions.forEach((q, idx) => {
+        totalMax += getQuestionMaxPoints(q);
+        totalEarned += calculateQuestionPoints(q, userAnswers[idx]);
+      });
+      const elapsedSec = Math.min(totalAllocatedSeconds, Math.floor((Date.now() - examStartTime) / 1000));
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = elapsedSec % 60;
+      const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      lastTimeSpentStr = timeStr;
+      const percent = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("flex");
+      document.getElementById("activeStudentHeader").classList.add("hidden");
+      document.getElementById("activeStudentHeader").classList.remove("flex");
+      toggleCalculator(false);
+      document.getElementById("resultScreen").classList.remove("hidden");
+
+      document.getElementById("resultStudentTitle").textContent = `Оқушы: ${studentName}`;
+      document.getElementById("scoreText").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("percentText").textContent = `${percent}%`;
+      document.getElementById("timeSpentText").textContent = timeStr;
+
+      const restartBtn = document.getElementById("restartBtn");
+      restartBtn.disabled = true;
+      restartBtn.innerHTML = `<span>🔒</span> Тестті қайта бастау`;
+      restartBtn.className = "w-full sm:w-auto flex-1 py-3 px-6 rounded-xl bg-slate-800 text-slate-500 font-bold text-sm cursor-not-allowed transition flex items-center justify-center gap-2";
+    }
+
+    function downloadExcelReport() {
+      const letters = ["A", "B", "C", "D", "E", "F"];
+      let totalEarned = 0, totalMax = 0, correctCount = 0;
+      const dateStr = new Date().toLocaleString("kk-KZ");
+      const spentStr = lastTimeSpentStr || document.getElementById("timeSpentText")?.textContent || "00:00";
+
+      const sheetAoA = [
+        ["ҚАЗАҚСТАН ТАРИХЫ — ЕМТИХАН НӘТИЖЕСІ"],
+        ["Оқушының аты-жөні:", studentName, "", "Жұмсалған уақыт:", spentStr],
+        ["Тапсырған күні мен уақыты:", dateStr],
+        [],
+        ["№", "Сұрақ", "Оқушы жауабы", "Дұрыс жауап", "Жинаған ұпайы", "Максимум ұпай", "Нәтиже"]
+      ];
+
+      examQuestions.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        const maxPts = getQuestionMaxPoints(q);
+        const earnedPts = calculateQuestionPoints(q, uAns);
+        totalEarned += earnedPts;
+        totalMax += maxPts;
+        if (earnedPts === maxPts) correctCount++;
+
+        let userText = "Жауап берілмеген", correctText = "";
+        if (q.questionType === "matching") {
+          if (Array.isArray(uAns) && uAns.some(v => v !== null && v !== undefined)) {
+            userText = q.matchLeft.map((l, i) => `${l} → ${uAns[i] !== null && uAns[i] !== undefined ? q.matchRight[uAns[i]] : "—"}`).join("; ");
+          }
+          correctText = q.matchLeft.map((l, i) => `${l} → ${q.matchRight[q.matchCorrect[i]]}`).join("; ");
+        } else if (q.questionType === "multiple") {
+          if (Array.isArray(uAns) && uAns.length > 0) userText = uAns.map(i => `${letters[i]}) ${q.options[i]}`).join(", ");
+          correctText = q.correctIndices.map(i => `${letters[i]}) ${q.options[i]}`).join(", ");
+        } else {
+          if (uAns !== undefined) userText = `${letters[uAns]}) ${q.options[uAns]}`;
+          correctText = `${letters[q.correctIndex]}) ${q.options[q.correctIndex]}`;
+        }
+
+        const statusText = earnedPts === maxPts ? "Толық дұрыс" : earnedPts > 0 ? "Жартылай дұрыс" : "Қате";
+        sheetAoA.push([idx + 1, q.question, userText, correctText, earnedPts, maxPts, statusText]);
+      });
+
+      const percent = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+      sheetAoA.push([]);
+      sheetAoA.push(["ҚОРЫТЫНДЫ", `Барлық сұрақ: ${examQuestions.length} | Толық дұрыс: ${correctCount}`, "", "Жалпы нәтиже:", totalEarned, totalMax, `${percent}%`]);
+
+      const safeName = studentName.replace(/[^a-zA-Zа-яА-ЯәіңғүұқөһӘІҢҒҮҰҚӨҺ0-9]/g, "_");
+      try {
+        const ws = XLSX.utils.aoa_to_sheet(sheetAoA);
+        ws["!cols"] = [{ wch: 8 }, { wch: 52 }, { wch: 34 }, { wch: 34 }, { wch: 14 }, { wch: 14 }, { wch: 16 }];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Қазақстан тарихы");
+        XLSX.writeFile(wb, `Қазақстан_тарихы_${safeName}.xlsx`);
+      } catch (err) {
+        let csv = "\uFEFF";
+        sheetAoA.forEach(row => { csv += row.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(";") + "\n"; });
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Қазақстан_тарихы_${safeName}.csv`;
+        link.click();
+      }
+
+      isExcelDownloaded = true;
+      const restartBtn = document.getElementById("restartBtn");
+      restartBtn.disabled = false;
+      restartBtn.innerHTML = `<span>🔄</span> Тестті қайта бастау`;
+      restartBtn.className = "w-full sm:w-auto flex-1 py-3 px-6 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm cursor-pointer transition shadow-lg flex items-center justify-center gap-2";
+    }
+    window.downloadExcelReport = downloadExcelReport;
+
+    function restartExam() {
+      if (!isExcelDownloaded) return;
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+      updateSettingsUI();
+    }
+    window.restartExam = restartExam;
+
+    async function handleWordUpload(event) {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      if (typeof mammoth === "undefined") { showMsg("Word оқу кітапханасы жүктелмеді. Интернет байланысын тексеріңіз."); return; }
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const result = await mammoth.extractRawText({ arrayBuffer });
+        const parsed = parseWordQuestions(result.value || "");
+        if (parsed.length === 0) {
+          showMsg("Word құжатынан сұрақтар табылмады! Құжатта сұрақтар «1. Сұрақ... A) ... B) ... C) ... D) ...» форматында жазылғанына көз жеткізіңіз.");
+          return;
+        }
+        pendingImportedQuestions = parsed;
+        openWordImportModal(parsed);
+      } catch (err) {
+        showMsg("Word файлын оқу кезінде қате шықты: " + err.message);
+      }
+    }
+    window.handleWordUpload = handleWordUpload;
+
+    function parseWordQuestions(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+      const answerMap = {};
+      const letterToIdx = { "A": 0, "А": 0, "B": 1, "В": 1, "Б": 1, "C": 2, "С": 2, "D": 3, "Д": 3 };
+
+      lines.forEach(line => {
+        const cleanLine = line.replace(/^(жауаптар[ы]?|дұрыс жауаптар[ы]?|кілт[і]?)\s*[:\-–]?\s*/i, "");
+        const keyPairs = [...cleanLine.matchAll(/(?:^|\s)(\d{1,3})\s*[\.\)\-–:]?\s*([A-Da-dА-Да-дВвСс])(?=\s|$|,|;|\.)/g)];
+        if (keyPairs.length >= 2 || (keyPairs.length === 1 && cleanLine.length <= 12)) {
+          keyPairs.forEach(m => {
+            const qNum = parseInt(m[1], 10);
+            const ch = m[2].toUpperCase();
+            if (letterToIdx[ch] !== undefined) answerMap[qNum] = letterToIdx[ch];
+          });
+        }
+      });
+
+      const questions = [];
+      let currentContextTitle = "", currentContextLines = [], contextRangeStart = null, contextRangeEnd = null, collectingContext = false, currentQ = null;
+
+      function finalizeCurrentQuestion() {
+        if (!currentQ) return;
+        if (currentQ.options.length >= 2) {
+          while (currentQ.options.length < 4) currentQ.options.push("—");
+          if (currentQ.options.length > 4) currentQ.options = currentQ.options.slice(0, 4);
+          if (currentQ.correctIndex === null && currentQ.qNumber && answerMap[currentQ.qNumber] !== undefined) currentQ.correctIndex = answerMap[currentQ.qNumber];
+          if (currentQ.correctIndex === null) currentQ.correctIndex = 0;
+          questions.push(currentQ);
+        }
+        currentQ = null;
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const ctxHeaderMatch = line.match(/^(\d+\s*[-–]?\s*мәтін|\d+\s*[-–]\s*\d+\s*сұрақтарға\s*арналған\s*мәтін)(.*)$/i);
+        if (ctxHeaderMatch) {
+          finalizeCurrentQuestion();
+          currentContextTitle = line;
+          currentContextLines = [];
+          collectingContext = true;
+          const rangeMatch = line.match(/(\d+)\s*[-–]\s*(\d+)/);
+          contextRangeStart = rangeMatch ? parseInt(rangeMatch[1], 10) : null;
+          contextRangeEnd = rangeMatch ? parseInt(rangeMatch[2], 10) : null;
+          continue;
+        }
+
+        const inlineAnsMatch = line.match(/^(?:дұрыс\s*)?жауаб[ы]?\s*[:\-–]\s*([A-Da-dА-Да-дВвСс])/i);
+        if (inlineAnsMatch && currentQ) {
+          const ch = inlineAnsMatch[1].toUpperCase();
+          if (letterToIdx[ch] !== undefined) currentQ.correctIndex = letterToIdx[ch];
+          continue;
+        }
+
+        const qMatch = line.match(/^(\d{1,3})\s*[\.\)]\s+(.+)$/);
+        if (qMatch) {
+          const possibleText = qMatch[2].trim();
+          if (/^[A-Da-dА-Да-дВвСс][\.\)]?$/.test(possibleText)) continue;
+          finalizeCurrentQuestion();
+          collectingContext = false;
+          const qNum = parseInt(qMatch[1], 10);
+          let attachContext = false;
+          if (currentContextLines.length > 0) {
+            attachContext = (contextRangeStart !== null && contextRangeEnd !== null) ? (qNum >= contextRangeStart && qNum <= contextRangeEnd) : true;
+          }
+          currentQ = {
+            qNumber: qNum,
+            contextType: attachContext ? "custom_text" : "none",
+            contextTitle: attachContext ? currentContextTitle : "",
+            contextText: attachContext ? currentContextLines.join("\n\n") : "",
+            question: possibleText,
+            options: [],
+            correctIndex: null
+          };
+          continue;
+        }
+
+        const optMatch = line.match(/^([A-Da-dА-Да-дВвСс])\s*[\)\.\:]\s*(.+)$/);
+        if (optMatch && currentQ) {
+          let optText = optMatch[2].trim();
+          if (/(\(\+\)|\*\s*)$/.test(optText)) {
+            optText = optText.replace(/(\(\+\)|\*\s*)$/, "").trim();
+            currentQ.correctIndex = currentQ.options.length;
+          }
+          currentQ.options.push(optText);
+          continue;
+        }
+
+        if (collectingContext) { currentContextLines.push(line); continue; }
+        if (currentQ && currentQ.options.length === 0) currentQ.question += "\n" + line;
+      }
+
+      finalizeCurrentQuestion();
+      return questions;
+    }
+
+    function openWordImportModal(questions) {
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("wordImportSubtitle").textContent = `Табылды: ${questions.length} сұрақ`;
+      document.getElementById("wordPreviewList").innerHTML = questions.map((q, idx) => `
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sky-400">№${idx + 1}. ${escapeHtml(q.question)}</span>
+            ${q.contextType === "custom_text" ? '<span class="text-[10px] bg-amber-500/15 text-amber-400 border border-amber-500/30 px-1.5 py-0.5 rounded shrink-0">📜 Мәтіні бар</span>' : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-slate-400 pt-1">
+            ${q.options.map((o, i) => `
+              <div class="${i === q.correctIndex ? 'text-emerald-400 font-bold' : ''}">
+                ${letters[i]}) ${escapeHtml(o)} ${i === q.correctIndex ? '✓' : ''}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("wordImportModal").classList.remove("hidden");
+    }
+
+    function closeWordImportModal() {
+      document.getElementById("wordImportModal").classList.add("hidden");
+      pendingImportedQuestions = [];
+    }
+    window.closeWordImportModal = closeWordImportModal;
+
+    function applyWordImport(mode) {
+      if (!pendingImportedQuestions || pendingImportedQuestions.length === 0) return;
+      let maxId = mode === "append" && questionBank.length > 0 ? Math.max(...questionBank.map(q => q.id)) : 0;
+      const formatted = pendingImportedQuestions.map(q => {
+        maxId++;
+        return { id: maxId, contextType: q.contextType || "none", contextTitle: q.contextTitle || "", contextText: q.contextText || "", question: q.question, options: q.options, correctIndex: q.correctIndex ?? 0 };
+      });
+      if (mode === "replace") {
+        questionBank = formatted;
+        if (examQuestionCount > questionBank.length) { examQuestionCount = questionBank.length; saveSettings(); }
+      } else {
+        questionBank = [...questionBank, ...formatted];
+      }
+      saveBank();
+      closeWordImportModal();
+      renderAdminList();
+      showMsg(`${formatted.length} сұрақ сәтті енгізілді!`);
+    }
+    window.applyWordImport = applyWordImport;
+
+    function openPasscodeModal() {
+      document.getElementById("passcodeInput").value = "";
+      document.getElementById("passcodeError").classList.add("hidden");
+      document.getElementById("passcodeModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("passcodeInput").focus(), 50);
+    }
+    window.openPasscodeModal = openPasscodeModal;
+
+    function closePasscodeModal() { document.getElementById("passcodeModal").classList.add("hidden"); }
+    window.closePasscodeModal = closePasscodeModal;
+
+    function verifyPasscode() {
+      if (document.getElementById("passcodeInput").value.trim() === ADMIN_PASSCODE) { closePasscodeModal(); openAdminModal(); }
+      else document.getElementById("passcodeError").classList.remove("hidden");
+    }
+    window.verifyPasscode = verifyPasscode;
+
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.remove("hidden");
+      updateDbCountUI();
+      updateSettingsUI();
+      renderAdminList();
+    }
+    window.openAdminModal = openAdminModal;
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+      updateSettingsUI();
+    }
+    window.closeAdminModal = closeAdminModal;
+
+    function renderAdminList() {
+      const query = document.getElementById("adminSearchInput").value.toLowerCase().trim();
+      const list = document.getElementById("adminQuestionList");
+      const letters = ["A", "B", "C", "D", "E", "F"];
+      const filtered = questionBank.filter(q => q.question.toLowerCase().includes(query));
+
+      list.innerHTML = filtered.map((q, index) => {
+        const badge = q.questionType === "matching"
+          ? `<span class="text-[10px] bg-purple-500/15 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded">🔗 Сәйкестендіру (2 балл)</span>`
+          : q.questionType === "multiple"
+          ? `<span class="text-[10px] bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded">☑️ Көп жауапты (2 балл)</span>`
+          : q.contextType === "map" 
+          ? `<span class="text-[10px] bg-sky-500/15 text-sky-400 border border-sky-500/30 px-2 py-0.5 rounded">🗺️ Карта</span>`
+          : (q.contextType === "text" || q.contextType === "custom_text")
+          ? `<span class="text-[10px] bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded">📜 Мәтін</span>`
+          : `<span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Стандарт (1 балл)</span>`;
+
+        const imgBadge = q.imageData ? `<span class="text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded">🖼️ Фото</span>` : "";
+
+        let answersPreviewHtml = "";
+        if (q.questionType === "matching") {
+          answersPreviewHtml = q.matchLeft.map((l, i) => `<div class="text-emerald-400 font-bold break-words">${escapeHtml(l)} → ${escapeHtml(q.matchRight[q.matchCorrect[i]])} ✓</div>`).join("");
+        } else if (q.questionType === "multiple") {
+          answersPreviewHtml = q.options.map((o, i) => {
+            const isC = q.correctIndices.includes(i);
+            return `<div class="${isC ? 'text-emerald-400 font-bold' : ''} break-words">${letters[i]}) ${escapeHtml(o)} ${isC ? '✓' : ''}</div>`;
+          }).join("");
+        } else {
+          answersPreviewHtml = q.options.map((o, i) => `<div class="${i === q.correctIndex ? 'text-emerald-400 font-bold' : ''} break-words">${letters[i]}) ${escapeHtml(o)} ${i === q.correctIndex ? '✓' : ''}</div>`).join("");
+        }
+
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1.5 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-400">#${index + 1}</span>
+                ${badge}
+                ${imgBadge}
+              </div>
+              ${q.imageData ? `<img src="${q.imageData}" onclick="openImageZoom(this.src)" class="max-h-32 rounded-lg bg-white p-1 border border-slate-700 cursor-zoom-in object-contain">` : ''}
+              <p class="text-sm font-semibold text-white whitespace-pre-line break-words">${escapeHtml(q.question)}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-slate-400 pt-1">${answersPreviewHtml}</div>
+            </div>
+            <div class="flex sm:flex-col gap-2 shrink-0">
+              <button type="button" onclick="openQuestionForm(${q.id})" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/20 hover:text-sky-400 text-xs font-medium text-slate-300 border border-slate-700 transition">✏️ Өзгерту</button>
+              <button type="button" onclick="deleteQuestion(${q.id})" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/20 hover:text-rose-400 text-xs font-medium text-slate-300 border border-slate-700 transition">🗑️ Өшіру</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    window.renderAdminList = renderAdminList;
+
+    function toggleFormQuestionType() {
+      const qType = document.getElementById("qTypeSelect").value;
+      document.getElementById("singleFormFields").classList.toggle("hidden", qType !== "single");
+      document.getElementById("matchingFormFields").classList.toggle("hidden", qType !== "matching");
+      document.getElementById("multipleFormFields").classList.toggle("hidden", qType !== "multiple");
+    }
+    window.toggleFormQuestionType = toggleFormQuestionType;
+
+    function handleQuestionImageUpload(event) {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      if (!file.type.startsWith("image/")) { showMsg("Тек сурет файлын (JPG, PNG, WEBP) таңдаңыз!"); return; }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxWidth = 1000, maxHeight = 800;
+          let width = img.width, height = img.height;
+          if (width > maxWidth || height > maxHeight) {
+            const ratio = Math.min(maxWidth / width, maxHeight / height);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          currentFormImageData = canvas.toDataURL("image/jpeg", 0.85);
+          updateFormImageUI();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    window.handleQuestionImageUpload = handleQuestionImageUpload;
+
+    function removeQuestionImage() {
+      currentFormImageData = "";
+      document.getElementById("qImageInput").value = "";
+      updateFormImageUI();
+    }
+    window.removeQuestionImage = removeQuestionImage;
+
+    function updateFormImageUI() {
+      const previewBox = document.getElementById("qImagePreviewBox");
+      const previewImg = document.getElementById("qImagePreview");
+      const uploadLabel = document.getElementById("qImageUploadLabel");
+      if (currentFormImageData) {
+        previewImg.src = currentFormImageData;
+        previewBox.classList.remove("hidden");
+        uploadLabel.textContent = "Басқа фото таңдау үшін басыңыз";
+      } else {
+        previewImg.src = "";
+        previewBox.classList.add("hidden");
+        uploadLabel.textContent = "Фото жүктеу үшін басыңыз (JPG, PNG, WEBP)";
+      }
+    }
+
+    function openQuestionForm(id = null) {
+      document.getElementById("formModal").classList.remove("hidden");
+      if (id !== null) {
+        const q = questionBank.find(item => item.id === id);
+        if (!q) return;
+        document.getElementById("formModalTitle").textContent = "Сұрақты өзгерту";
+        document.getElementById("editQuestionId").value = q.id;
+        currentFormImageData = q.imageData || "";
+        updateFormImageUI();
+        document.getElementById("qContextText").value = q.contextText || "";
+        document.getElementById("qText").value = q.question;
+        const qType = q.questionType === "matching" ? "matching" : q.questionType === "multiple" ? "multiple" : "single";
+        document.getElementById("qTypeSelect").value = qType;
+        toggleFormQuestionType();
+
+        if (qType === "matching") {
+          document.getElementById("matchLeft0").value = q.matchLeft[0] || "";
+          document.getElementById("matchLeft1").value = q.matchLeft[1] || "";
+          document.getElementById("matchRight0").value = q.matchRight[0] || "";
+          document.getElementById("matchRight1").value = q.matchRight[1] || "";
+          document.getElementById("matchRight2").value = q.matchRight[2] || "";
+          document.getElementById("matchRight3").value = q.matchRight[3] || "";
+          document.getElementById("matchCorrect0").value = String(q.matchCorrect[0] ?? 0);
+          document.getElementById("matchCorrect1").value = String(q.matchCorrect[1] ?? 1);
+        } else if (qType === "multiple") {
+          for (let i = 0; i < 6; i++) {
+            document.getElementById(`mOpt${i}`).value = q.options[i] || "";
+            document.getElementById(`mChk${i}`).checked = (q.correctIndices || []).includes(i);
+          }
+        } else {
+          document.getElementById("optA").value = q.options[0] || "";
+          document.getElementById("optB").value = q.options[1] || "";
+          document.getElementById("optC").value = q.options[2] || "";
+          document.getElementById("optD").value = q.options[3] || "";
+          document.getElementById("qCorrectIdx").value = String(q.correctIndex ?? 0);
+        }
+      } else {
+        document.getElementById("formModalTitle").textContent = "Жаңа сұрақ қосу";
+        document.getElementById("editQuestionId").value = "";
+        currentFormImageData = "";
+        updateFormImageUI();
+        document.getElementById("qContextText").value = "";
+        document.getElementById("qText").value = "";
+        document.getElementById("qTypeSelect").value = "single";
+        toggleFormQuestionType();
+        ["optA", "optB", "optC", "optD", "matchLeft0", "matchLeft1", "matchRight0", "matchRight1", "matchRight2", "matchRight3"].forEach(id => document.getElementById(id).value = "");
+        document.getElementById("qCorrectIdx").value = "0";
+        document.getElementById("matchCorrect0").value = "0";
+        document.getElementById("matchCorrect1").value = "1";
+        for (let i = 0; i < 6; i++) {
+          document.getElementById(`mOpt${i}`).value = "";
+          document.getElementById(`mChk${i}`).checked = false;
+        }
+      }
+    }
+    window.openQuestionForm = openQuestionForm;
+
+    function closeQuestionForm() { document.getElementById("formModal").classList.add("hidden"); }
+    window.closeQuestionForm = closeQuestionForm;
+
+    function saveQuestion() {
+      const editId = document.getElementById("editQuestionId").value;
+      const qType = document.getElementById("qTypeSelect").value;
+      const question = document.getElementById("qText").value.trim();
+      const ctxText = document.getElementById("qContextText").value.trim();
+      if (!question) { showMsg("Сұрақ мәтінін жазыңыз!"); return; }
+
+      let builtObj = {
+        contextType: ctxText ? "custom_text" : "none",
+        contextTitle: ctxText ? "Мәнмәтін" : "",
+        contextText: ctxText,
+        imageData: currentFormImageData || "",
+        question
+      };
+
+      if (qType === "matching") {
+        const vals = ["matchLeft0", "matchLeft1", "matchRight0", "matchRight1", "matchRight2", "matchRight3"].map(id => document.getElementById(id).value.trim());
+        if (vals.some(v => !v)) { showMsg("Сәйкестендірудің барлық өрістерін толтырыңыз!"); return; }
+        builtObj.questionType = "matching";
+        builtObj.matchLeft = [vals[0], vals[1]];
+        builtObj.matchRight = [vals[2], vals[3], vals[4], vals[5]];
+        builtObj.matchCorrect = [parseInt(document.getElementById("matchCorrect0").value, 10), parseInt(document.getElementById("matchCorrect1").value, 10)];
+      } else if (qType === "multiple") {
+        const opts = [], checked = [];
+        for (let i = 0; i < 6; i++) {
+          const val = document.getElementById(`mOpt${i}`).value.trim();
+          if (!val) { showMsg("Барлық 6 жауап нұсқасын толтырыңыз!"); return; }
+          opts.push(val);
+          if (document.getElementById(`mChk${i}`).checked) checked.push(i);
+        }
+        if (checked.length === 0) { showMsg("Кемінде бір дұрыс жауапты белгілеңіз!"); return; }
+        builtObj.questionType = "multiple";
+        builtObj.options = opts;
+        builtObj.correctIndices = checked;
+      } else {
+        const opts = ["optA", "optB", "optC", "optD"].map(id => document.getElementById(id).value.trim());
+        if (opts.some(v => !v)) { showMsg("Барлық A, B, C, D нұсқаларын толтырыңыз!"); return; }
+        builtObj.options = opts;
+        builtObj.correctIndex = parseInt(document.getElementById("qCorrectIdx").value, 10);
+      }
+
+      if (editId) {
+        const idx = questionBank.findIndex(q => q.id === Number(editId));
+        if (idx !== -1) {
+          const prevCtxType = (!ctxText && (questionBank[idx].contextType === "map" || questionBank[idx].contextType === "text")) ? questionBank[idx].contextType : builtObj.contextType;
+          questionBank[idx] = { ...builtObj, id: questionBank[idx].id, contextType: prevCtxType };
+        }
+      } else {
+        const newId = questionBank.length > 0 ? Math.max(...questionBank.map(q => q.id)) + 1 : 1;
+        questionBank.push({ ...builtObj, id: newId });
+      }
+
+      saveBank();
+      closeQuestionForm();
+      renderAdminList();
+    }
+    window.saveQuestion = saveQuestion;
+
+    async function deleteQuestion(id) {
+      if (questionBank.length <= examQuestionCount) { showMsg(`Тест өткізу үшін базада кемінде ${examQuestionCount} сұрақ болуы тиіс!`); return; }
+      const ok = await askConfirm("Бұл сұрақты базадан өшіруге сенімдісіз бе?");
+      if (!ok) return;
+      questionBank = questionBank.filter(q => q.id !== id);
+      saveBank();
+      renderAdminList();
+    }
+    window.deleteQuestion = deleteQuestion;
+
+    document.addEventListener("DOMContentLoaded", function() {
+      loadTheme();
+      loadSettings();
+      loadBank();
+
+      const nameInput = document.getElementById("studentNameInput");
+      if (nameInput) {
+        ["input", "keyup", "change"].forEach(ev => nameInput.addEventListener(ev, syncStartButtonState));
+        nameInput.addEventListener("keydown", function(e) {
+          if (e.key === "Enter" && nameInput.value.trim().length > 0) startExam();
+        });
+        syncStartButtonState();
+      }
+
+      const passInput = document.getElementById("passcodeInput");
+      if (passInput) {
+        passInput.addEventListener("keydown", function(e) { if (e.key === "Enter") verifyPasscode(); });
+      }
+    });
+  </script>
+</body>
+</html>
